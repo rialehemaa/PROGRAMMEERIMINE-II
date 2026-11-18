@@ -15,12 +15,12 @@ namespace Tooded_DB
             return null;
         }
 
-        public static string KontrolliHind(string tekst, out float hind)
+        public static string KontrolliHind(string tekst, out decimal hind)
         {
             hind = 0;
             if (string.IsNullOrWhiteSpace(tekst)) return "Sisesta hind!";
             string t = tekst.Trim().Replace(',', '.');
-            if (!float.TryParse(t, NumberStyles.Float, CultureInfo.InvariantCulture, out hind))
+            if (!decimal.TryParse(t, NumberStyles.Number, CultureInfo.InvariantCulture, out hind))
                 return "Hind peab olema arv!";
             if (hind < 0) return "Hind ei tohi olla negatiivne!";
             return null;

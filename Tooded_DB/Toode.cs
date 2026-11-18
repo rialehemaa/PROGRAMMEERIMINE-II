@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Microsoft.EntityFrameworkCore;
 using System.Text;
 
 namespace Tooded_DB
@@ -11,7 +12,8 @@ namespace Tooded_DB
         public decimal Kogus { get; set; }             // laoseis (kg-toodetel kilogrammides)
         public string Uhik { get; set; } = "tk";       // müügiühik: "tk" (ka pakk, pudel) või "kg"
         public decimal TukiKaal { get; set; }          // kg-toote ühe tüki keskmine kaal kg (0 = tükkidena ei müüda)
-        public float Hind { get; set; }
+        [Precision(10, 2)]
+        public decimal Hind { get; set; }
         public string Pilt { get; set; }
         public DateTime? SoodusAlates { get; set; }   // soodus kehtib alates sellest kuupäevast
         public int Soodus { get; set; }              // allahindlus protsentides (0 = soodust pole)

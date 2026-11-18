@@ -139,11 +139,11 @@ namespace Tooded_DB
             var uuedHinnad = new HashSet<string>();
             foreach (var (vana, uus, hind) in new[]
             {
-                ("Mahl 0,35 L", "Mahl 200 ml", 0.79f),
-                ("Sprite 1 L", "Sprite 0,85 L", 2.19f),
-                ("Ice Tea 1 L", "Ice Tea 1,5 L", 2.69f),
-                ("Mineraalvesi gaseeritud 1 L", "Mineraalvesi gaseeritud 1,5 L", 1.19f),
-                ("Mineraalvesi gaseerimata 1 L", "Mineraalvesi gaseerimata 1,5 L", 1.09f)
+                ("Mahl 0,35 L", "Mahl 200 ml", 0.79m),
+                ("Sprite 1 L", "Sprite 0,85 L", 2.19m),
+                ("Ice Tea 1 L", "Ice Tea 1,5 L", 2.69m),
+                ("Mineraalvesi gaseeritud 1 L", "Mineraalvesi gaseeritud 1,5 L", 1.19m),
+                ("Mineraalvesi gaseerimata 1 L", "Mineraalvesi gaseerimata 1,5 L", 1.09m)
             })
             {
                 var t = db.Toodetabel.FirstOrDefault(x => x.Toodenimetus == vana);
@@ -151,19 +151,19 @@ namespace Tooded_DB
             }
             db.SaveChanges();
 
-            var joogid = new (string nimi, int kogus, float hind, string pilt)[]
+            var joogid = new (string nimi, int kogus, decimal hind, string pilt)[]
             {
-                ("Coca-Cola 0,5 L", 20, 1.80f, "coca_05.jpg"), ("Coca-Cola 1 L", 20, 2.49f, "coca_1.jpg"),
-                ("Coca-Cola 1,5 L", 20, 2.99f, "coca_15.jpg"), ("Coca-Cola 2 L", 20, 3.49f, "coca_2.jpg"),
-                ("Coca-Cola Zero 0,5 L", 20, 1.80f, "zero_05.jpg"), ("Coca-Cola Zero 1,5 L", 20, 2.99f, "zero_15.jpg"),
-                ("Coca-Cola Zero 2 L", 20, 3.49f, "zero_2.jpg"),
-                ("Sprite 0,5 L", 20, 1.79f, "sprite_05.jpg"), ("Sprite 0,85 L", 20, 2.19f, "sprite_085.jpg"),
-                ("Sprite 1,5 L", 20, 2.79f, "sprite_15.jpg"), ("Sprite 2 L", 20, 3.29f, "sprite_2.jpg"),
-                ("Ice Tea 0,5 L", 22, 1.49f, "icetea_05.jpg"), ("Ice Tea 1,5 L", 20, 2.69f, "icetea_15.jpg"),
-                ("Mahl 2 L", 20, 3.39f, "mahl_2.jpg"), ("Mahl 200 ml", 30, 0.79f, "mahl_200ml.jpg"),
-                ("Mahl 1 L", 20, 2.59f, "mahl_1.jpg"),
-                ("Mineraalvesi gaseeritud 1,5 L", 30, 1.19f, "varska_gaas_15.jpg"), ("Mineraalvesi gaseeritud 0,5 L", 40, 0.69f, "varska_gaas_05.jpg"),
-                ("Mineraalvesi gaseerimata 0,5 L", 40, 0.69f, "saaremaa_05.jpg"), ("Mineraalvesi gaseerimata 1,5 L", 30, 1.09f, "saaremaa_15.jpg")
+                ("Coca-Cola 0,5 L", 20, 1.80m, "coca_05.jpg"), ("Coca-Cola 1 L", 20, 2.49m, "coca_1.jpg"),
+                ("Coca-Cola 1,5 L", 20, 2.99m, "coca_15.jpg"), ("Coca-Cola 2 L", 20, 3.49m, "coca_2.jpg"),
+                ("Coca-Cola Zero 0,5 L", 20, 1.80m, "zero_05.jpg"), ("Coca-Cola Zero 1,5 L", 20, 2.99m, "zero_15.jpg"),
+                ("Coca-Cola Zero 2 L", 20, 3.49m, "zero_2.jpg"),
+                ("Sprite 0,5 L", 20, 1.79m, "sprite_05.jpg"), ("Sprite 0,85 L", 20, 2.19m, "sprite_085.jpg"),
+                ("Sprite 1,5 L", 20, 2.79m, "sprite_15.jpg"), ("Sprite 2 L", 20, 3.29m, "sprite_2.jpg"),
+                ("Ice Tea 0,5 L", 22, 1.49m, "icetea_05.jpg"), ("Ice Tea 1,5 L", 20, 2.69m, "icetea_15.jpg"),
+                ("Mahl 2 L", 20, 3.39m, "mahl_2.jpg"), ("Mahl 200 ml", 30, 0.79m, "mahl_200ml.jpg"),
+                ("Mahl 1 L", 20, 2.59m, "mahl_1.jpg"),
+                ("Mineraalvesi gaseeritud 1,5 L", 30, 1.19m, "varska_gaas_15.jpg"), ("Mineraalvesi gaseeritud 0,5 L", 40, 0.69m, "varska_gaas_05.jpg"),
+                ("Mineraalvesi gaseerimata 0,5 L", 40, 0.69m, "saaremaa_05.jpg"), ("Mineraalvesi gaseerimata 1,5 L", 30, 1.09m, "saaremaa_15.jpg")
             };
             int kat = LeiaVoiLooKategooria(db, "Joogid");
             foreach (var j in joogid)
@@ -193,8 +193,15 @@ namespace Tooded_DB
                 if (db.Pakkumised.Any(p => p.Tuup == tuup && p.ToodeId == id.Value && p.Toode2Id == id2)) return;
                 db.Pakkumised.Add(new Pakkumine
                 {
-                    Tuup = tuup, ToodeId = id.Value, Kogus = kogus, Tasuta = tasuta, KomplektHind = hind,
-                    Toode2Id = id2, Protsent = protsent, Alates = a, Kuni = k
+                    Tuup = tuup,
+                    ToodeId = id.Value,
+                    Kogus = kogus,
+                    Tasuta = tasuta,
+                    KomplektHind = hind,
+                    Toode2Id = id2,
+                    Protsent = protsent,
+                    Alates = a,
+                    Kuni = k
                 });
             }
 
@@ -225,12 +232,12 @@ namespace Tooded_DB
                 int KatId(string nimi) => LeiaVoiLooKategooria(db, nimi);
 
                 db.Toodetabel.AddRange(
-                    new Toode { Toodenimetus = "Piim", Kogus = 12, Hind = 1.0f, Pilt = "piim.jpg", KategooriaId = KatId("Piimatooted") },
-                    new Toode { Toodenimetus = "Sea liha", Kogus = 2, Hind = 2.0f, Pilt = "Sealiha.jpg", KategooriaId = KatId("Liha") },
-                    new Toode { Toodenimetus = "Õun", Kogus = 8, Hind = 1.0f, Pilt = "oun.jpg", KategooriaId = KatId("Puuviljad") },
-                    new Toode { Toodenimetus = "Mahl 0,35 L", Kogus = 5, Hind = 2.0f, Pilt = "mahl.jpg", KategooriaId = KatId("Joogid") },
-                    new Toode { Toodenimetus = "Coca-Cola 0,5 L", Kogus = 6, Hind = 1.8f, Pilt = "Coca-Cola.jpg", KategooriaId = KatId("Joogid") },
-                    new Toode { Toodenimetus = "Monster", Kogus = 4, Hind = 2.5f, Pilt = "monster.jpg", KategooriaId = KatId("Energiajoogid") });
+                    new Toode { Toodenimetus = "Piim", Kogus = 12, Hind = 1.0m, Pilt = "piim.jpg", KategooriaId = KatId("Piimatooted") },
+                    new Toode { Toodenimetus = "Sea liha", Kogus = 2, Hind = 2.0m, Pilt = "Sealiha.jpg", KategooriaId = KatId("Liha") },
+                    new Toode { Toodenimetus = "Õun", Kogus = 8, Hind = 1.0m, Pilt = "oun.jpg", KategooriaId = KatId("Puuviljad") },
+                    new Toode { Toodenimetus = "Mahl 0,35 L", Kogus = 5, Hind = 2.0m, Pilt = "mahl.jpg", KategooriaId = KatId("Joogid") },
+                    new Toode { Toodenimetus = "Coca-Cola 0,5 L", Kogus = 6, Hind = 1.8m, Pilt = "Coca-Cola.jpg", KategooriaId = KatId("Joogid") },
+                    new Toode { Toodenimetus = "Monster", Kogus = 4, Hind = 2.5m, Pilt = "monster.jpg", KategooriaId = KatId("Energiajoogid") });
             }
 
             ParandaAndmed(db);
@@ -238,69 +245,69 @@ namespace Tooded_DB
             // 20 lisatoodet (4 igasse kategooriasse); lisatakse nime järgi, kui veel puudub
             {
                 int KatId2(string nimi) => LeiaVoiLooKategooria(db, nimi);
-                var lisa = new (string nimi, int kogus, float hind, string pilt, string kat)[]
+                var lisa = new (string nimi, int kogus, decimal hind, string pilt, string kat)[]
                 {
-                    ("Jogurt", 20, 0.99f, "jogurt.jpg", "Piimatooted"),
-                    ("Eesti juust", 12, 3.49f, "juust.jpg", "Piimatooted"),
-                    ("Või", 15, 2.79f, "voi.jpg", "Piimatooted"),
-                    ("Kohupiim", 14, 1.39f, "kohupiim.jpg", "Piimatooted"),
-                    ("Kanafilee", 10, 6.99f, "kanafilee.jpg", "Liha"),
-                    ("Hakkliha", 9, 4.99f, "hakkliha.jpg", "Liha"),
-                    ("Vorstid", 16, 3.29f, "vorstid.jpg", "Liha"),
-                    ("Seakaelakarbonaad", 8, 5.49f, "seakael.jpg", "Liha"),
-                    ("Banaan", 30, 1.29f, "banaan.jpg", "Puuviljad"),
-                    ("Apelsin", 25, 1.59f, "apelsin.jpg", "Puuviljad"),
-                    ("Viinamarjad", 12, 2.99f, "viinamari.jpg", "Puuviljad"),
-                    ("Pirn", 18, 1.89f, "pirn.jpg", "Puuviljad"),
-                    ("Mineraalvesi gaseerimata 0,5 L", 40, 0.69f, "mineraalvesi.jpg", "Joogid"),
-                    ("Mineraalvesi gaseerimata 1 L", 30, 0.99f, "mineraalvesi.jpg", "Joogid"),
-                    ("Mineraalvesi gaseeritud 0,5 L", 40, 0.69f, "mineraalvesi.jpg", "Joogid"),
-                    ("Mineraalvesi gaseeritud 1 L", 30, 0.99f, "mineraalvesi.jpg", "Joogid"),
-                    ("Mahl 1 L", 20, 2.59f, "mahl.jpg", "Joogid"),
-                    ("Ice Tea 1 L", 20, 2.19f, "icetea.jpg", "Joogid"),
-                    ("Ice Tea 0,5 L", 22, 1.49f, "icetea.jpg", "Joogid"),
-                    ("Sprite 0,5 L", 24, 1.79f, "sprite.jpg", "Joogid"),
-                    ("Fanta 0,5 L", 24, 1.79f, "fanta.jpg", "Joogid"),
-                    ("Coca-Cola 1 L", 20, 2.49f, "Coca-Cola.jpg", "Joogid"),
-                    ("Coca-Cola 1,5 L", 20, 2.99f, "Coca-Cola.jpg", "Joogid"),
-                    ("Coca-Cola 2 L", 20, 3.49f, "Coca-Cola.jpg", "Joogid"),
-                    ("Sprite 1 L", 20, 2.29f, "sprite.jpg", "Joogid"),
-                    ("Sprite 1,5 L", 20, 2.79f, "sprite.jpg", "Joogid"),
-                    ("Sprite 2 L", 20, 3.29f, "sprite.jpg", "Joogid"),
-                    ("Fanta 1 L", 20, 2.29f, "fanta.jpg", "Joogid"),
-                    ("Fanta 1,5 L", 20, 2.79f, "fanta.jpg", "Joogid"),
-                    ("Fanta 2 L", 20, 3.29f, "fanta.jpg", "Joogid"),
-                    ("Red Bull", 20, 1.99f, "redbull.jpg", "Energiajoogid"),
-                    ("Burn", 18, 1.69f, "burn.jpg", "Energiajoogid"),
-                    ("Hell", 18, 1.39f, "hell.jpg", "Energiajoogid"),
-                    ("Nocco", 15, 2.29f, "nocco.jpg", "Energiajoogid"),
-                    ("Maasikatort", 6, 12.99f, "pagarini_tort.jpg", "Kondiitritooted"),
-                    ("Dubai tort", 5, 18.99f, "dubai_tort.jpg", "Kondiitritooted"),
-                    ("Šokolaaditort", 6, 14.99f, "sokolaadi_tort.jpg", "Kondiitritooted"),
-                    ("Marjatort", 6, 15.49f, "marja_tort.jpg", "Kondiitritooted"),
-                    ("Mango juustukook", 5, 16.99f, "mango_juustukook.jpg", "Kondiitritooted"),
-                    ("Champagne tort", 4, 17.49f, "champagne_tort.jpg", "Kondiitritooted"),
-                    ("Juustukook", 7, 13.99f, "juustukook.jpg", "Kondiitritooted"),
-                    ("Sai", 25, 0.99f, "sai.jpg", "Toidutooted"),
-                    ("Rukkileib", 20, 1.59f, "rukkileib.jpg", "Toidutooted"),
-                    ("Sepik", 20, 1.19f, "sepik.jpg", "Toidutooted"),
-                    ("Croissant", 18, 0.89f, "croissant.jpg", "Toidutooted"),
-                    ("Kaerasai", 18, 1.09f, "kaerasai.jpg", "Toidutooted"),
-                    ("Munad 10 tk", 30, 2.89f, "munad.jpg", "Toidutooted"),
-                    ("Herned", 25, 1.29f, "herned.jpg", "Toidutooted"),
-                    ("Mais", 25, 1.19f, "mais.jpg", "Toidutooted"),
-                    ("Tuunikala", 22, 2.49f, "tuunikala.jpg", "Toidutooted"),
-                    ("Ketšup", 20, 1.89f, "ketsup.jpg", "Toidutooted"),
-                    ("Makaronid", 30, 1.39f, "makaronid.jpg", "Toidutooted"),
-                    ("Riis", 30, 1.99f, "riis.jpg", "Toidutooted"),
-                    ("Tatar", 25, 1.79f, "tatar.jpg", "Toidutooted"),
-                    ("Jahu", 25, 1.09f, "jahu.jpg", "Toidutooted"),
-                    ("Suhkur", 25, 1.29f, "suhkur.jpg", "Toidutooted"),
-                    ("Šokolaad", 40, 1.99f, "sokolaad.jpg", "Maiustused ja snäkid"),
-                    ("Küpsised", 35, 1.79f, "kupsised.jpg", "Maiustused ja snäkid"),
-                    ("Kommid", 35, 2.49f, "kommid.jpg", "Maiustused ja snäkid"),
-                    ("Kartulikrõpsud", 30, 2.19f, "kropsud.jpg", "Maiustused ja snäkid"),
-                    ("Pähklid", 25, 3.49f, "pahklid.jpg", "Maiustused ja snäkid"),
+                    ("Jogurt", 20, 0.99m, "jogurt.jpg", "Piimatooted"),
+                    ("Eesti juust", 12, 3.49m, "juust.jpg", "Piimatooted"),
+                    ("Või", 15, 2.79m, "voi.jpg", "Piimatooted"),
+                    ("Kohupiim", 14, 1.39m, "kohupiim.jpg", "Piimatooted"),
+                    ("Kanafilee", 10, 6.99m, "kanafilee.jpg", "Liha"),
+                    ("Hakkliha", 9, 4.99m, "hakkliha.jpg", "Liha"),
+                    ("Vorstid", 16, 3.29m, "vorstid.jpg", "Liha"),
+                    ("Seakaelakarbonaad", 8, 5.49m, "seakael.jpg", "Liha"),
+                    ("Banaan", 30, 1.29m, "banaan.jpg", "Puuviljad"),
+                    ("Apelsin", 25, 1.59m, "apelsin.jpg", "Puuviljad"),
+                    ("Viinamarjad", 12, 2.99m, "viinamari.jpg", "Puuviljad"),
+                    ("Pirn", 18, 1.89m, "pirn.jpg", "Puuviljad"),
+                    ("Mineraalvesi gaseerimata 0,5 L", 40, 0.69m, "mineraalvesi.jpg", "Joogid"),
+                    ("Mineraalvesi gaseerimata 1 L", 30, 0.99m, "mineraalvesi.jpg", "Joogid"),
+                    ("Mineraalvesi gaseeritud 0,5 L", 40, 0.69m, "mineraalvesi.jpg", "Joogid"),
+                    ("Mineraalvesi gaseeritud 1 L", 30, 0.99m, "mineraalvesi.jpg", "Joogid"),
+                    ("Mahl 1 L", 20, 2.59m, "mahl.jpg", "Joogid"),
+                    ("Ice Tea 1 L", 20, 2.19m, "icetea.jpg", "Joogid"),
+                    ("Ice Tea 0,5 L", 22, 1.49m, "icetea.jpg", "Joogid"),
+                    ("Sprite 0,5 L", 24, 1.79m, "sprite.jpg", "Joogid"),
+                    ("Fanta 0,5 L", 24, 1.79m, "fanta.jpg", "Joogid"),
+                    ("Coca-Cola 1 L", 20, 2.49m, "Coca-Cola.jpg", "Joogid"),
+                    ("Coca-Cola 1,5 L", 20, 2.99m, "Coca-Cola.jpg", "Joogid"),
+                    ("Coca-Cola 2 L", 20, 3.49m, "Coca-Cola.jpg", "Joogid"),
+                    ("Sprite 1 L", 20, 2.29m, "sprite.jpg", "Joogid"),
+                    ("Sprite 1,5 L", 20, 2.79m, "sprite.jpg", "Joogid"),
+                    ("Sprite 2 L", 20, 3.29m, "sprite.jpg", "Joogid"),
+                    ("Fanta 1 L", 20, 2.29m, "fanta.jpg", "Joogid"),
+                    ("Fanta 1,5 L", 20, 2.79m, "fanta.jpg", "Joogid"),
+                    ("Fanta 2 L", 20, 3.29m, "fanta.jpg", "Joogid"),
+                    ("Red Bull", 20, 1.99m, "redbull.jpg", "Energiajoogid"),
+                    ("Burn", 18, 1.69m, "burn.jpg", "Energiajoogid"),
+                    ("Hell", 18, 1.39m, "hell.jpg", "Energiajoogid"),
+                    ("Nocco", 15, 2.29m, "nocco.jpg", "Energiajoogid"),
+                    ("Maasikatort", 6, 12.99m, "pagarini_tort.jpg", "Kondiitritooted"),
+                    ("Dubai tort", 5, 18.99m, "dubai_tort.jpg", "Kondiitritooted"),
+                    ("Šokolaaditort", 6, 14.99m, "sokolaadi_tort.jpg", "Kondiitritooted"),
+                    ("Marjatort", 6, 15.49m, "marja_tort.jpg", "Kondiitritooted"),
+                    ("Mango juustukook", 5, 16.99m, "mango_juustukook.jpg", "Kondiitritooted"),
+                    ("Champagne tort", 4, 17.49m, "champagne_tort.jpg", "Kondiitritooted"),
+                    ("Juustukook", 7, 13.99m, "juustukook.jpg", "Kondiitritooted"),
+                    ("Sai", 25, 0.99m, "sai.jpg", "Toidutooted"),
+                    ("Rukkileib", 20, 1.59m, "rukkileib.jpg", "Toidutooted"),
+                    ("Sepik", 20, 1.19m, "sepik.jpg", "Toidutooted"),
+                    ("Croissant", 18, 0.89m, "croissant.jpg", "Toidutooted"),
+                    ("Kaerasai", 18, 1.09m, "kaerasai.jpg", "Toidutooted"),
+                    ("Munad 10 tk", 30, 2.89m, "munad.jpg", "Toidutooted"),
+                    ("Herned", 25, 1.29m, "herned.jpg", "Toidutooted"),
+                    ("Mais", 25, 1.19m, "mais.jpg", "Toidutooted"),
+                    ("Tuunikala", 22, 2.49m, "tuunikala.jpg", "Toidutooted"),
+                    ("Ketšup", 20, 1.89m, "ketsup.jpg", "Toidutooted"),
+                    ("Makaronid", 30, 1.39m, "makaronid.jpg", "Toidutooted"),
+                    ("Riis", 30, 1.99m, "riis.jpg", "Toidutooted"),
+                    ("Tatar", 25, 1.79m, "tatar.jpg", "Toidutooted"),
+                    ("Jahu", 25, 1.09m, "jahu.jpg", "Toidutooted"),
+                    ("Suhkur", 25, 1.29m, "suhkur.jpg", "Toidutooted"),
+                    ("Šokolaad", 40, 1.99m, "sokolaad.jpg", "Maiustused ja snäkid"),
+                    ("Küpsised", 35, 1.79m, "kupsised.jpg", "Maiustused ja snäkid"),
+                    ("Kommid", 35, 2.49m, "kommid.jpg", "Maiustused ja snäkid"),
+                    ("Kartulikrõpsud", 30, 2.19m, "kropsud.jpg", "Maiustused ja snäkid"),
+                    ("Pähklid", 25, 3.49m, "pahklid.jpg", "Maiustused ja snäkid"),
                 };
                 foreach (var x in lisa)
                 {
