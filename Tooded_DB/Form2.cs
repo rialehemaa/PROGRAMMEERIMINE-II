@@ -217,7 +217,7 @@ namespace Tooded_DB
             string viga = Sisend.KontrolliKogus(txtKogus.Text, out decimal kogus);
             if (viga != null) { MessageBox.Show(viga); return; }
 
-            viga = Sisend.KontrolliHind(txtHind.Text, out float hind);
+            viga = Sisend.KontrolliHind(txtHind.Text, out decimal hind);
             if (viga != null) { MessageBox.Show(viga); return; }
 
             if (comboKategooria.SelectedValue == null)
@@ -275,7 +275,7 @@ namespace Tooded_DB
             string viga = Sisend.KontrolliKogus(txtKogus.Text, out decimal kogus);
             if (viga != null) { MessageBox.Show(viga); return; }
 
-            viga = Sisend.KontrolliHind(txtHind.Text, out float hind);
+            viga = Sisend.KontrolliHind(txtHind.Text, out decimal hind);
             if (viga != null) { MessageBox.Show(viga); return; }
 
             if (comboKategooria.SelectedValue == null)
