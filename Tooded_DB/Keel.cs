@@ -196,6 +196,7 @@ namespace Tooded_DB
             ["Sisesta kasutajanimi ja parool!"] = ("Введите имя пользователя и пароль!", "Enter username and password!"),
             ["Sellist kasutajat pole!"] = ("Такого пользователя нет!", "No such user!"),
             ["Vale parool!"] = ("Неверный пароль!", "Wrong password!"),
+            ["Vale kasutajanimi või parool!"] = ("Неверное имя пользователя или пароль!", "Wrong username or password!"),
             ["Kasutaja loodud. Logi sisse."] = ("Пользователь создан. Войдите.", "User created. Please log in."),
             ["Kasutajanimi peab olema vähemalt 3 märki!"] = ("Имя пользователя — минимум 3 символа!", "Username must be at least 3 characters!"),
             ["Parool peab olema vähemalt 4 märki!"] = ("Пароль — минимум 4 символа!", "Password must be at least 4 characters!"),

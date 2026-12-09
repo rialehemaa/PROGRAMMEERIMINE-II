@@ -72,16 +72,12 @@ namespace Tooded_DB
             try
             {
                 using var db = new ToodedContext();
-                var kasutaja = db.Kasutajad.FirstOrDefault(k => k.Kasutajanimi == nimi);
+                var kasutaja = new KasutajaTeenus(db).LogiSisse(txtNimi.Text, txtParool.Text);
 
                 if (kasutaja == null)
                 {
-                    lblViga.Text = Keel.T("Sellist kasutajat pole!");
-                    return;
-                }
-                if (!PasswordHelper.Verify(parool, kasutaja.ParoolHash))
-                {
-                    lblViga.Text = Keel.T("Vale parool!");
+                    lblViga.Text = Keel.T("Vale kasutajanimi või parool!");
+                    txtParool.Clear();
                     return;
                 }
 

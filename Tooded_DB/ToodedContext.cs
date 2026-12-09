@@ -15,8 +15,15 @@ namespace Tooded_DB
         public DbSet<Pakkumine> Pakkumised { get; set; }
         public DbSet<MuugiRida> MuugiRead { get; set; }
 
+        public ToodedContext() { }
+
+        // Testid annavad siia oma andmebaasi seadistuse
+        public ToodedContext(DbContextOptions<ToodedContext> options) : base(options) { }
+
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
+            if (optionsBuilder.IsConfigured) return; // test on andmebaasi juba määranud
+
             optionsBuilder.UseSqlServer(
                 @"Server=(localdb)\MSSQLLocalDB;Database=Tooded_DB;Trusted_Connection=True;");
         }

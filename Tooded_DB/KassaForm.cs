@@ -71,13 +71,14 @@ namespace Tooded_DB
         private const decimal BoonusMaar = 0.05m;   // 5% ostusummast läheb boonusesse
 
         private List<Pakkumine> _pakkumised = new List<Pakkumine>();
-        private readonly BindingList<OstukorviRida> _korv = new BindingList<OstukorviRida>();
+        private BindingList<OstukorviRida> _korv => Ostukorv.Ridad;
 
         private readonly bool _veeb;   // true = klient tellib veebipoes
 
         public KassaForm(bool veeb = false)
         {
             _veeb = veeb;
+            Ostukorv.Tyhjenda();   // iga kassa avamisel alustatakse tühja korviga
             Text = veeb ? "Veebipood" : "Kassa";
             StartPosition = FormStartPosition.CenterScreen;
             ClientSize = new Size(1150, 680);
@@ -95,6 +96,8 @@ namespace Tooded_DB
                 }
                 UuendaSumma();
             };
+            // ostukorv on staatiline, seega vabastatakse tabel sellest vormi sulgemisel
+            FormClosed += (s, e) => gridKorv.DataSource = null;
         }
 
         // ---------- Kasutajaliides ----------
@@ -409,25 +412,7 @@ namespace Tooded_DB
                 return;
             }
 
-            if (rida == null)
-            {
-                _korv.Add(new OstukorviRida
-                {
-                    ToodeId = t.Id,
-                    Toode = t.Toodenimetus,
-                    Kogus = lisa,
-                    Uhik = t.Uhik ?? "tk",
-                    TukiKaal = t.TukiKaal,
-                    Hind = Math.Round((decimal)t.Hind, 2),
-                    HindSoodus = Allahindlus.HindPraegu(t),
-                    OnTort = t.Kategooria?.Kategooria_nimetus == Allahindlus.TortideKategooria,
-                    Laos = t.Kogus
-                });
-            }
-            else
-            {
-                rida.Kogus = uusKogus;
-            }
+            Ostukorv.Lisa(t, lisa);
             UuendaSumma();
         }
 
@@ -784,8 +769,14 @@ namespace Tooded_DB
             try
             {
                 Cursor = Cursors.WaitCursor;
-                Epost.Saada(email.Trim(), _viimaneTsekk);
+                string viga = new ArveTeenus(new GmailSaatja()).SaadaArve(email, _viimaneTsekk);
+                if (viga != null)
+                {
+                    MessageBox.Show(viga);
+                    return;
+                }
                 MessageBox.Show("Tšekk saadetud: " + email.Trim());
+                UuendaSumma();
             }
             catch (Exception ex)
             {

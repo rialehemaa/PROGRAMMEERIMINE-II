@@ -208,17 +208,14 @@ namespace Tooded_DB
 
         private void btnLisa_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txtNimetus.Text))
-            {
-                MessageBox.Show("Sisesta toote nimetus!");
-                return;
-            }
+            if (!ToodeValidaator.OnKorrektneNimi(txtNimetus.Text))
+            { MessageBox.Show("Sisesta toote nimetus."); return; }
 
-            string viga = Sisend.KontrolliKogus(txtKogus.Text, out decimal kogus);
-            if (viga != null) { MessageBox.Show(viga); return; }
+            if (!ToodeValidaator.LoeKogus(txtKogus.Text, out decimal kogus))
+            { MessageBox.Show("Kogus peab olema arv (0 või rohkem)."); return; }
 
-            viga = Sisend.KontrolliHind(txtHind.Text, out decimal hind);
-            if (viga != null) { MessageBox.Show(viga); return; }
+            if (!ToodeValidaator.LoeHind(txtHind.Text, out decimal hind))
+            { MessageBox.Show("Hind peab olema arv, nt 2,50."); return; }
 
             if (comboKategooria.SelectedValue == null)
             {
@@ -272,11 +269,11 @@ namespace Tooded_DB
                 return;
             }
 
-            string viga = Sisend.KontrolliKogus(txtKogus.Text, out decimal kogus);
-            if (viga != null) { MessageBox.Show(viga); return; }
+            if (!ToodeValidaator.LoeKogus(txtKogus.Text, out decimal kogus))
+            { MessageBox.Show("Kogus peab olema arv (0 või rohkem)."); return; }
 
-            viga = Sisend.KontrolliHind(txtHind.Text, out decimal hind);
-            if (viga != null) { MessageBox.Show(viga); return; }
+            if (!ToodeValidaator.LoeHind(txtHind.Text, out decimal hind))
+            { MessageBox.Show("Hind peab olema arv, nt 2,50."); return; }
 
             if (comboKategooria.SelectedValue == null)
             {
